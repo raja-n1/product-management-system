@@ -1,0 +1,22 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { ShowproductsComponent } from './showproducts-component';
+
+describe('ShowproductsComponent', () => {
+  let component: ShowproductsComponent;
+  let fixture: ComponentFixture<ShowproductsComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ShowproductsComponent],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ShowproductsComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

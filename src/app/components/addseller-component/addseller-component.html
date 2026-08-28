@@ -1,0 +1,202 @@
+<div class="management-card">
+
+  <div class="card-heading">
+
+    <div>
+      <span class="eyebrow">SELLER</span>
+      <h3>Add Seller</h3>
+      <p>
+        Register a seller and associate products.
+      </p>
+    </div>
+
+  </div>
+
+
+  <form (ngSubmit)="addSeller()">
+
+    <div class="row g-3">
+
+      <div class="col-md-4">
+
+        <label class="form-label">
+          Seller ID
+        </label>
+
+        <input
+          type="text"
+          class="form-control modern-input"
+          name="sellerId"
+          [(ngModel)]="seller.sellerId"
+          placeholder="S001"
+          required>
+
+      </div>
+
+
+      <div class="col-md-4">
+
+        <label class="form-label">
+          Seller Name
+        </label>
+
+        <input
+          type="text"
+          class="form-control modern-input"
+          name="sellerName"
+          [(ngModel)]="seller.sellerName"
+          placeholder="Seller name"
+          required>
+
+      </div>
+
+
+      <div class="col-md-4">
+
+        <label class="form-label">
+          Seller Email
+        </label>
+
+        <input
+          type="email"
+          class="form-control modern-input"
+          name="sellerEmail"
+          [(ngModel)]="seller.sellerEmail"
+          placeholder="seller@example.com"
+          required>
+
+      </div>
+
+    </div>
+
+
+    <div class="product-selector mt-4">
+
+      <label class="form-label">
+        Associate Products
+      </label>
+
+      <div class="selector-row">
+
+        <select
+          class="form-select modern-input"
+          name="selectedProductId"
+          [(ngModel)]="selectedProductId">
+
+          <option [ngValue]="0">
+            Choose a product
+          </option>
+
+          @for (
+            product of productList;
+            track product.productId
+          ) {
+
+            <option
+              [ngValue]="product.productId">
+
+              #{{ product.productId }}
+              -
+              {{ product.productName }}
+
+            </option>
+
+          }
+
+        </select>
+
+
+        <!-- Important:
+             type=button prevents form submission -->
+        <button
+          type="button"
+          class="btn btn-outline-modern"
+          (click)="addProductToSeller()">
+
+          Add Product
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    @if (seller.products.length > 0) {
+
+      <div class="selected-products">
+
+        <span class="selected-title">
+          Selected Products
+        </span>
+
+        <div class="product-chip-wrapper">
+
+          @for (
+            product of seller.products;
+            track product.productId
+          ) {
+
+            <div class="product-chip">
+
+              <span>
+                {{ getProductName(
+                     product.productId
+                   ) }}
+              </span>
+
+              <button
+                type="button"
+                (click)="removeProduct(
+                  product.productId
+                )">
+
+                ×
+
+              </button>
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    }
+
+
+    <button
+      type="submit"
+      class="btn btn-gradient mt-4"
+      [disabled]="isSaving">
+
+      @if (isSaving) {
+        Saving Seller...
+      } @else {
+        Add Seller
+      }
+
+    </button>
+
+  </form>
+
+
+  @if (message) {
+
+    <div class="success-message mt-3">
+      {{ message }}
+    </div>
+
+  }
+
+
+  @if (errorMessage) {
+
+    <div class="error-message mt-3">
+      {{ errorMessage }}
+    </div>
+
+  }
+
+</div>

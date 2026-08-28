@@ -1,0 +1,107 @@
+<div class="management-card">
+
+  <div class="card-heading">
+
+    <div>
+      <span class="eyebrow">SELLER</span>
+      <h3>Sellers</h3>
+      <p>Registered marketplace sellers.</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-modern"
+      (click)="loadSellers()">
+
+      Refresh
+
+    </button>
+
+  </div>
+
+
+  <div class="table-responsive">
+
+    <table class="table modern-table">
+
+      <thead>
+
+        <tr>
+          <th>Seller</th>
+          <th>Email</th>
+          <th>Products</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        @for (
+          seller of sellerList;
+          track seller.sellerId
+        ) {
+
+          <tr>
+
+            <td>
+
+              <strong>
+                {{ seller.sellerName }}
+              </strong>
+
+              <div class="muted-text">
+                {{ seller.sellerId }}
+              </div>
+
+            </td>
+
+            <td>
+              {{ seller.sellerEmail }}
+            </td>
+
+            <td>
+
+              <div class="product-chip-wrapper">
+
+                @for (
+                  product of seller.products;
+                  track product.productId
+                ) {
+
+                  <span class="display-chip">
+
+                    {{ product.productName }}
+
+                  </span>
+
+                }
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        } @empty {
+
+          <tr>
+
+            <td
+              colspan="3"
+              class="text-center empty-row">
+
+              No sellers available
+
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

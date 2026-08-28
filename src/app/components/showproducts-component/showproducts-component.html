@@ -1,0 +1,156 @@
+<div class="management-card">
+
+  <div class="card-heading">
+
+    <div>
+
+      <span class="eyebrow">
+        PRODUCT
+      </span>
+
+      <h3>Products</h3>
+
+      <p>
+        All products currently available.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="btn btn-outline-modern"
+      (click)="loadProducts()">
+
+      Refresh
+
+    </button>
+
+  </div>
+
+
+  @if (isLoading) {
+
+    <div class="loading-box">
+
+      Loading products...
+
+    </div>
+
+  } @else {
+
+    <div class="table-responsive">
+
+      <table class="table modern-table">
+
+        <thead>
+
+          <tr>
+
+            <th>Product ID</th>
+
+            <th>Name</th>
+
+            <th>Price</th>
+
+            <th>Category</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          @for (
+            product of productList;
+            track product.productId
+          ) {
+
+            <tr>
+
+              <td>
+
+                <span class="id-badge">
+
+                  #{{ product.productId }}
+
+                </span>
+
+              </td>
+
+
+              <td>
+
+                <strong>
+                  {{ product.productName }}
+                </strong>
+
+              </td>
+
+
+              <td>
+
+                ₹{{ product.productPrice }}
+
+              </td>
+
+
+              <td>
+
+                @if (product.category) {
+
+                  <span class="display-chip">
+
+                    {{
+                      product.category.categoryName
+                    }}
+
+                  </span>
+
+                } @else {
+
+                  -
+
+                }
+
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+
+              <td
+                colspan="4"
+                class="text-center empty-row">
+
+                No products available
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  }
+
+
+  @if (errorMessage) {
+
+    <div class="error-message mt-3">
+
+      {{ errorMessage }}
+
+    </div>
+
+  }
+
+</div>

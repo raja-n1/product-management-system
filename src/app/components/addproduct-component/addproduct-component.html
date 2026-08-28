@@ -1,0 +1,160 @@
+<div class="management-card">
+
+  <div class="card-heading">
+
+    <div>
+
+      <span class="eyebrow">
+        PRODUCT
+      </span>
+
+      <h3>Add Product</h3>
+
+      <p>
+        Create a product and assign it
+        to an existing category.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <form (ngSubmit)="addProduct()">
+
+    <div class="row g-3">
+
+
+      <div class="col-md-4">
+
+        <label class="form-label">
+          Product ID
+        </label>
+
+        <input
+          type="number"
+          class="form-control modern-input"
+          name="productId"
+          [(ngModel)]="product.productId"
+          placeholder="Example: 101"
+          required>
+
+      </div>
+
+
+      <div class="col-md-8">
+
+        <label class="form-label">
+          Product Name
+        </label>
+
+        <input
+          type="text"
+          class="form-control modern-input"
+          name="productName"
+          [(ngModel)]="product.productName"
+          placeholder="Example: Laptop"
+          required>
+
+      </div>
+
+
+      <div class="col-md-6">
+
+        <label class="form-label">
+          Product Price
+        </label>
+
+        <input
+          type="number"
+          class="form-control modern-input"
+          name="productPrice"
+          [(ngModel)]="product.productPrice"
+          placeholder="Example: 65000"
+          required>
+
+      </div>
+
+
+      <div class="col-md-6">
+
+        <label class="form-label">
+          Category
+        </label>
+
+        <select
+          class="form-select modern-input"
+          name="selectedCategoryId"
+          [(ngModel)]="selectedCategoryId"
+          required>
+
+          <option [ngValue]="0">
+            Select Category
+          </option>
+
+
+          @for (
+            category of categoryList;
+            track category.categoryId
+          ) {
+
+            <option
+              [ngValue]="category.categoryId">
+
+              {{ category.categoryId }}
+              -
+              {{ category.categoryName }}
+
+            </option>
+
+          }
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <button
+      type="submit"
+      class="btn btn-gradient mt-4"
+      [disabled]="isSaving">
+
+      @if (isSaving) {
+
+        Adding Product...
+
+      } @else {
+
+        Add Product
+
+      }
+
+    </button>
+
+  </form>
+
+
+  @if (message) {
+
+    <div class="success-message mt-3">
+
+      {{ message }}
+
+    </div>
+
+  }
+
+
+  @if (errorMessage) {
+
+    <div class="error-message mt-3">
+
+      {{ errorMessage }}
+
+    </div>
+
+  }
+
+</div>

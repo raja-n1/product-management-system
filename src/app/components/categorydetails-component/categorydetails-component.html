@@ -1,0 +1,56 @@
+<div class="management-card">
+
+  <span class="eyebrow">CATEGORY</span>
+  <h3>Find Category</h3>
+
+  <form
+    class="search-row"
+    (ngSubmit)="searchCategory()">
+
+    <input
+      type="number"
+      class="form-control modern-input"
+      name="categorySearchId"
+      [(ngModel)]="categoryId"
+      placeholder="Enter Category ID"
+      required>
+
+    <button
+      type="submit"
+      class="btn btn-gradient">
+
+      Search
+
+    </button>
+
+  </form>
+
+
+  @if (category) {
+
+    <div class="detail-card mt-4">
+
+      <div>
+        <small>Category ID</small>
+        <h5>#{{ category.categoryId }}</h5>
+      </div>
+
+      <div>
+        <small>Category Name</small>
+        <h5>{{ category.categoryName }}</h5>
+      </div>
+
+    </div>
+
+  }
+
+
+  @if (message) {
+
+    <div class="error-message mt-3">
+      {{ message }}
+    </div>
+
+  }
+
+</div>

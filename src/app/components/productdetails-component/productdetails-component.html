@@ -1,0 +1,131 @@
+<div class="management-card">
+
+  <span class="eyebrow">
+    PRODUCT
+  </span>
+
+  <h3>
+    Find Product
+  </h3>
+
+  <p class="text-muted">
+    Search for a product using its ID.
+  </p>
+
+
+  <form
+    class="search-row"
+    (ngSubmit)="searchProduct()">
+
+
+    <input
+      type="number"
+      class="form-control modern-input"
+      name="productSearchId"
+      [(ngModel)]="productId"
+      placeholder="Enter Product ID"
+      min="1"
+      required>
+
+
+    <button
+      type="submit"
+      class="btn btn-gradient"
+      [disabled]="isSearching">
+
+      @if (isSearching) {
+
+        Searching...
+
+      } @else {
+
+        Search
+
+      }
+
+    </button>
+
+  </form>
+
+
+  @if (product) {
+
+    <div class="detail-card mt-4">
+
+      <div>
+
+        <small>
+          Product ID
+        </small>
+
+        <h5>
+          #{{ product.productId }}
+        </h5>
+
+      </div>
+
+
+      <div>
+
+        <small>
+          Product Name
+        </small>
+
+        <h5>
+          {{ product.productName }}
+        </h5>
+
+      </div>
+
+
+      <div>
+
+        <small>
+          Price
+        </small>
+
+        <h5>
+          ₹{{ product.productPrice }}
+        </h5>
+
+      </div>
+
+
+      <div>
+
+        <small>
+          Category
+        </small>
+
+        <h5>
+
+          @if (product.category) {
+
+            {{ product.category.categoryName }}
+
+          } @else {
+
+            No Category
+
+          }
+
+        </h5>
+
+      </div>
+
+    </div>
+
+  }
+
+
+  @if (message) {
+
+    <div class="error-message mt-3">
+
+      {{ message }}
+
+    </div>
+
+  }
+
+</div>
